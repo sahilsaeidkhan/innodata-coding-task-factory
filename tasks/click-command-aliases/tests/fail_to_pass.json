@@ -1,0 +1,14 @@
+[
+  "test_feature.py::test_alias_invokes_command",
+  "test_feature.py::test_primary_name_still_works",
+  "test_feature.py::test_command_stores_aliases",
+  "test_feature.py::test_default_aliases_empty",
+  "test_feature.py::test_get_command_alias_and_primary_same_object",
+  "test_feature.py::test_list_commands_primary_only_no_duplicates",
+  "test_feature.py::test_group_help_lists_primary_not_alias",
+  "test_feature.py::test_unknown_command_still_fails_exit_2",
+  "test_feature.py::test_alias_in_nested_group_resolves",
+  "test_feature.py::test_primary_name_shadows_alias",
+  "test_feature.py::test_two_commands_different_aliases_both_resolve",
+  "test_feature.py::test_alias_help_shows_command_help"
+]

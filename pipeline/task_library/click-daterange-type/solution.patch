@@ -1,0 +1,158 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..73d3c28 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -55,6 +55,8 @@ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
++from .types import DateRange as DateRange
++from .types import DateRangeValue as DateRangeValue
+ from .types import DateTime as DateTime
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..6957c08 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -590,6 +590,140 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class DateRangeValue(t.NamedTuple):
++    """The value returned by :class:`DateRange`, holding the start and
++    end of a date range as `datetime` objects.
++    """
++
++    start: datetime
++    end: datetime
++
++
++class DateRangeInfoDict(ParamTypeInfoDict):
++    formats: cabc.Sequence[str]
++
++
++class DateRange(ParamType[DateRangeValue]):
++    """The DateRange type converts a string of the form
++    ``<start>:<end>``, such as ``2026-01-01:2026-01-31``, into a
++    :class:`DateRangeValue` holding two `datetime` objects.
++
++    The format strings which are checked for each side are
++    configurable, mirroring :class:`DateTime`. Parsing is tried using
++    each format, in order, and the first format which parses
++    successfully is used.
++
++    :param formats: A list or tuple of date format strings, in the
++                    order in which they should be tried. Defaults to
++                    ``'%Y-%m-%d'``.
++    """
++
++    name = "daterange"
++
++    formats: cabc.Sequence[str]
++
++    def __init__(self, formats: cabc.Sequence[str] | None = None):
++        self.formats = formats or ["%Y-%m-%d"]
++
++    def to_info_dict(self) -> DateRangeInfoDict:
++        return {"formats": self.formats, **super().to_info_dict()}
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        fmt = "|".join(self.formats)
++        return f"[{fmt}]:[{fmt}]"
++
++    def _try_to_convert_date(self, value: t.Any, format: str) -> datetime | None:
++        try:
++            return datetime.strptime(value, format)
++        except ValueError:
++            return None
++
++    def _parse_date(
++        self, value: str, param: Parameter | None, ctx: Context | None
++    ) -> datetime:
++        for format in self.formats:
++            converted = self._try_to_convert_date(value, format)
++
++            if converted is not None:
++                return converted
++
++        formats_str = ", ".join(map(repr, self.formats))
++        self.fail(
++            _(
++                "{value!r} does not match the formats {formats}."
++            ).format(value=value, formats=formats_str),
++            param,
++            ctx,
++        )
++        raise AssertionError("unreachable")
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> DateRangeValue:
++        if isinstance(value, DateRangeValue):
++            return value
++
++        if not isinstance(value, str) or ":" not in value:
++            self.fail(
++                _(
++                    "{value!r} is not a valid date range. Expected a range "
++                    "in the form '<start>:<end>', for example "
++                    "'2026-01-01:2026-01-31'."
++                ).format(value=value),
++                param,
++                ctx,
++            )
++
++        parts = value.split(":")
++
++        # Dates in the default format contain no colon, so a valid
++        # range splits into exactly two parts. More parts can occur
++        # with time-like formats; rejoin is not attempted, treat any
++        # split other than two non-empty parts as malformed unless
++        # exactly two parts are present.
++        if len(parts) != 2:
++            self.fail(
++                _(
++                    "{value!r} is not a valid date range. Expected a range "
++                    "in the form '<start>:<end>', for example "
++                    "'2026-01-01:2026-01-31'."
++                ).format(value=value),
++                param,
++                ctx,
++            )
++
++        start_str, end_str = parts
++
++        if not start_str or not end_str:
++            self.fail(
++                _(
++                    "{value!r} is not a valid date range. Both the start "
++                    "and end dates must be provided in the form "
++                    "'<start>:<end>'."
++                ).format(value=value),
++                param,
++                ctx,
++            )
++
++        start = self._parse_date(start_str, param, ctx)
++        end = self._parse_date(end_str, param, ctx)
++
++        if start > end:
++            self.fail(
++                _(
++                    "Start date {start!r} is after end date {end!r}. "
++                    "The start of a date range must not be after its end."
++                ).format(start=start_str, end=end_str),
++                param,
++                ctx,
++            )
++
++        return DateRangeValue(start=start, end=end)
++
++    def __repr__(self) -> str:
++        return "DateRange"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):

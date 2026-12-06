@@ -1,0 +1,2 @@
+$ git -C /home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo apply /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/solution/solution.patch
+

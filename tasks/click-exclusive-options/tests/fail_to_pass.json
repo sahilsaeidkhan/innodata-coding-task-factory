@@ -1,0 +1,16 @@
+[
+  "test_feature.py::test_two_conflicting_flags_error",
+  "test_feature.py::test_only_one_given_works",
+  "test_feature.py::test_neither_given_defaults_do_not_trigger",
+  "test_feature.py::test_value_options_conflict",
+  "test_feature.py::test_value_option_alone_works",
+  "test_feature.py::test_envvar_counts_as_given",
+  "test_feature.py::test_envvar_alone_works",
+  "test_feature.py::test_default_map_counts_as_given",
+  "test_feature.py::test_group_options_conflict_when_invoking_subcommand",
+  "test_feature.py::test_subcommand_of_nested_group_conflict",
+  "test_feature.py::test_subcommand_of_nested_group_single_ok",
+  "test_feature.py::test_three_in_group_two_given_error",
+  "test_feature.py::test_two_different_groups_do_not_interfere",
+  "test_feature.py::test_error_is_usage_error_mentions_group"
+]

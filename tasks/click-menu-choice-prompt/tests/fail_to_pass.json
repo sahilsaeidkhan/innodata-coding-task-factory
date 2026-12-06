@@ -1,0 +1,14 @@
+[
+  "test_feature.py::test_number_input_selects_second_choice",
+  "test_feature.py::test_menu_lists_all_choices_numbered",
+  "test_feature.py::test_value_text_selects_choice",
+  "test_feature.py::test_first_choice_by_number",
+  "test_feature.py::test_invalid_number_then_valid_reprompts",
+  "test_feature.py::test_out_of_range_then_value_text",
+  "test_feature.py::test_unknown_value_then_valid",
+  "test_feature.py::test_eof_aborts_with_exit_code_1",
+  "test_feature.py::test_command_line_value_shows_no_menu",
+  "test_feature.py::test_command_line_invalid_value_rejected",
+  "test_feature.py::test_callback_receives_exact_choice_string",
+  "test_feature.py::test_explicit_choice_type_accepted"
+]

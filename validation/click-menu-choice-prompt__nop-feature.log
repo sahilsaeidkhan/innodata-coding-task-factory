@@ -1,0 +1,105 @@
+$ /home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/.venv/bin/python /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/tests/run_tests.py --mode feature --repo /home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo
+
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+___________________ test_number_input_selects_second_choice ____________________
+
+    def test_number_input_selects_second_choice():
+>       from click import MenuOption
+E       ImportError: cannot import name 'MenuOption' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo/src/click/__init__.py)
+
+../../../../tasks/click-menu-choice-prompt/tests/test_feature.py:45: ImportError
+_____________________ test_menu_lists_all_choices_numbered _____________________
+
+    def test_menu_lists_all_choices_numbered():
+>       from click import MenuOption
+E       ImportError: cannot import name 'MenuOption' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo/src/click/__init__.py)
+
+../../../../tasks/click-menu-choice-prompt/tests/test_feature.py:54: ImportError
+________________________ test_value_text_selects_choice ________________________
+
+    def test_value_text_selects_choice():
+>       from click import MenuOption
+E       ImportError: cannot import name 'MenuOption' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo/src/click/__init__.py)
+
+../../../../tasks/click-menu-choice-prompt/tests/test_feature.py:66: ImportError
+_________________________ test_first_choice_by_number __________________________
+
+    def test_first_choice_by_number():
+>       from click import MenuOption
+E       ImportError: cannot import name 'MenuOption' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo/src/click/__init__.py)
+
+../../../../tasks/click-menu-choice-prompt/tests/test_feature.py:75: ImportError
+___________________ test_invalid_number_then_valid_reprompts ___________________
+
+    def test_invalid_number_then_valid_reprompts():
+>       from click import MenuOption
+E       ImportError: cannot import name 'MenuOption' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo/src/click/__init__.py)
+
+../../../../tasks/click-menu-choice-prompt/tests/test_feature.py:84: ImportError
+______________________ test_out_of_range_then_value_text _______________________
+
+    def test_out_of_range_then_value_text():
+>       from click import MenuOption
+E       ImportError: cannot import name 'MenuOption' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo/src/click/__init__.py)
+
+../../../../tasks/click-menu-choice-prompt/tests/test_feature.py:94: ImportError
+________________________ test_unknown_value_then_valid _________________________
+
+    def test_unknown_value_then_valid():
+>       from click import MenuOption
+E       ImportError: cannot import name 'MenuOption' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo/src/click/__init__.py)
+
+../../../../tasks/click-menu-choice-prompt/tests/test_feature.py:104: ImportError
+_______________________ test_eof_aborts_with_exit_code_1 _______________________
+
+    def test_eof_aborts_with_exit_code_1():
+>       from click import MenuOption
+E       ImportError: cannot import name 'MenuOption' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo/src/click/__init__.py)
+
+../../../../tasks/click-menu-choice-prompt/tests/test_feature.py:114: ImportError
+____________________ test_command_line_value_shows_no_menu _____________________
+
+    def test_command_line_value_shows_no_menu():
+>       from click import MenuOption
+E       ImportError: cannot import name 'MenuOption' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo/src/click/__init__.py)
+
+../../../../tasks/click-menu-choice-prompt/tests/test_feature.py:122: ImportError
+___________________ test_command_line_invalid_value_rejected ___________________
+
+    def test_command_line_invalid_value_rejected():
+>       from click import MenuOption
+E       ImportError: cannot import name 'MenuOption' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo/src/click/__init__.py)
+
+../../../../tasks/click-menu-choice-prompt/tests/test_feature.py:133: ImportError
+__________________ test_callback_receives_exact_choice_string __________________
+
+    def test_callback_receives_exact_choice_string():
+>       from click import MenuOption
+E       ImportError: cannot import name 'MenuOption' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo/src/click/__init__.py)
+
+../../../../tasks/click-menu-choice-prompt/tests/test_feature.py:141: ImportError
+______________________ test_explicit_choice_type_accepted ______________________
+
+    def test_explicit_choice_type_accepted():
+>       from click import MenuOption
+E       ImportError: cannot import name 'MenuOption' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo/src/click/__init__.py)
+
+../../../../tasks/click-menu-choice-prompt/tests/test_feature.py:153: ImportError
+=========================== short test summary info ============================
+FAILED ../../../../tasks/click-menu-choice-prompt/tests/test_feature.py::test_number_input_selects_second_choice
+FAILED ../../../../tasks/click-menu-choice-prompt/tests/test_feature.py::test_menu_lists_all_choices_numbered
+FAILED ../../../../tasks/click-menu-choice-prompt/tests/test_feature.py::test_value_text_selects_choice
+FAILED ../../../../tasks/click-menu-choice-prompt/tests/test_feature.py::test_first_choice_by_number
+FAILED ../../../../tasks/click-menu-choice-prompt/tests/test_feature.py::test_invalid_number_then_valid_reprompts
+FAILED ../../../../tasks/click-menu-choice-prompt/tests/test_feature.py::test_out_of_range_then_value_text
+FAILED ../../../../tasks/click-menu-choice-prompt/tests/test_feature.py::test_unknown_value_then_valid
+FAILED ../../../../tasks/click-menu-choice-prompt/tests/test_feature.py::test_eof_aborts_with_exit_code_1
+FAILED ../../../../tasks/click-menu-choice-prompt/tests/test_feature.py::test_command_line_value_shows_no_menu
+FAILED ../../../../tasks/click-menu-choice-prompt/tests/test_feature.py::test_command_line_invalid_value_rejected
+FAILED ../../../../tasks/click-menu-choice-prompt/tests/test_feature.py::test_callback_receives_exact_choice_string
+FAILED ../../../../tasks/click-menu-choice-prompt/tests/test_feature.py::test_explicit_choice_type_accepted
+12 failed in 0.21s
+repo: /home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo
+mode: feature  tests selected: 12
+running: /home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/.venv/bin/python -m pytest -q -p no:cacheprovider /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/tests/test_feature.py::test_number_input_selects_second_choice /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/tests/test_feature.py::test_menu_lists_all_choices_numbered /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/tests/test_feature.py::test_value_text_selects_choice /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/tests/test_feature.py::test_first_choice_by_number /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/tests/test_feature.py::test_invalid_number_then_valid_reprompts /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/tests/test_feature.py::test_out_of_range_then_value_text /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/tests/test_feature.py::test_unknown_value_then_valid /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/tests/test_feature.py::test_eof_aborts_with_exit_code_1 /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/tests/test_feature.py::test_command_line_value_shows_no_menu /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/tests/test_feature.py::test_command_line_invalid_value_rejected /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/tests/test_feature.py::test_callback_receives_exact_choice_string /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/tests/test_feature.py::test_explicit_choice_type_accepted

@@ -1,0 +1,141 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..65c9551 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -12,6 +12,7 @@ from .core import Command as Command
+ from .core import CommandCollection as CommandCollection
+ from .core import Context as Context
+ from .core import Group as Group
++from .core import MenuOption as MenuOption
+ from .core import Option as Option
+ from .core import Parameter as Parameter
+ from .core import ParameterSource as ParameterSource
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..a9c3f46 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3695,6 +3695,124 @@ class Option(Parameter):
+         return super().process_value(ctx, value)
+ 
+ 
++class MenuOption(Option):
++    """An :class:`Option` backed by a :class:`~click.Choice` type whose
++    prompt is presented as a numbered menu.
++
++    When the value is prompted for (rather than given on the command
++    line), the choices are first printed as a numbered list::
++
++        1. red
++        2. green
++        3. blue
++        Color:
++
++    The user may answer either with the number of a choice (``2``) or
++    with the exact choice value (``green``). Invalid answers print an
++    error and re-prompt. When the value is given on the command line,
++    no menu is shown and normal ``Choice`` validation applies.
++
++    :param choices: The available choices. Used to build a
++        :class:`~click.Choice` type unless an explicit ``type`` that is
++        already a ``Choice`` is passed instead.
++    :param type: An explicit ``click.Choice([...])`` type. If given, it
++        takes precedence over ``choices`` when both describe the same
++        values; if ``choices`` is also given and differs, ``choices``
++        is used.
++
++    .. versionadded:: 8.5.1
++    """
++
++    def __init__(
++        self,
++        param_decls: cabc.Sequence[str] | None = None,
++        choices: cabc.Iterable[t.Any] | None = None,
++        type: types.ParamType[t.Any] | t.Any | None = None,
++        **attrs: t.Any,
++    ) -> None:
++        if isinstance(type, types.Choice):
++            if choices is not None and tuple(choices) != type.choices:
++                type = types.Choice(choices)
++        elif type is None:
++            if choices is None:
++                raise TypeError(
++                    "MenuOption requires either 'choices' or a "
++                    "'type' that is a click.Choice."
++                )
++
++            type = types.Choice(choices)
++        else:
++            raise TypeError(
++                "MenuOption 'type' must be a click.Choice instance, "
++                f"got {type!r}."
++            )
++
++        super().__init__(param_decls, type=type, **attrs)
++
++        if not isinstance(self.type, types.Choice):
++            raise TypeError("MenuOption requires a click.Choice type.")
++
++    def prompt_for_value(self, ctx: Context) -> t.Any:
++        """Prompt using a numbered menu of the choices.
++
++        Prints the choices as a numbered list, then loops asking for
++        input until the user enters a valid menu number or an exact
++        choice value. Aborting (EOF / interrupt) raises
++        :exc:`~click.Abort` like a normal prompt.
++        """
++        assert self.prompt is not None
++        assert isinstance(self.type, types.Choice)
++
++        choices = self.type.choices
++
++        for idx, choice in enumerate(choices, start=1):
++            echo(f"{idx}. {choice}")
++
++        # If there is a usable default, let the underlying prompt use it
++        # when the user enters an empty line, mirroring Option prompts.
++        default = self.get_default(ctx)
++        default_text: str | None = None
++
++        if default is not UNSET and default is not None:
++            for choice in choices:
++                if choice == default:
++                    default_text = str(choice)
++                    break
++
++        prompt_kwargs: t.Any = {}
++
++        if self.show_default is not None:
++            prompt_kwargs["show_default"] = self.show_default
++
++        while True:
++            raw = prompt(
++                self.prompt,
++                default=default_text,
++                hide_input=self.hide_input,
++                **prompt_kwargs,
++            )
++            value = str(raw).strip()
++
++            if value.isdigit():
++                idx = int(value)
++
++                if 1 <= idx <= len(choices):
++                    return choices[idx - 1]
++            else:
++                for choice in choices:
++                    if choice == value or str(choice) == value:
++                        return choice
++
++            echo(
++                _(
++                    "Error: Invalid choice: {value}. Please enter a "
++                    "number between 1 and {count} or one of the "
++                    "listed values."
++                ).format(value=value, count=len(choices)),
++                err=True,
++            )
++
++
+ class Argument(Parameter):
+     """Arguments are positional parameters to a command.  They generally
+     provide fewer features than options but can have infinite ``nargs``

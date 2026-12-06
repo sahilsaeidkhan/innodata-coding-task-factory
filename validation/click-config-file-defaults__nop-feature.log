@@ -1,0 +1,206 @@
+$ /home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/.venv/bin/python /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/run_tests.py --mode feature --repo /home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo
+
+FFFFFFFFFFFFF                                                            [100%]
+=================================== FAILURES ===================================
+___________________________ test_json_value_applied ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_json_value_applied0')
+
+    def test_json_value_applied(tmp_path):
+>       from click import ConfigFileCommand  # noqa: F401
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ImportError: cannot import name 'ConfigFileCommand' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo/src/click/__init__.py)
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:20: ImportError
+_________________________ test_cli_arg_overrides_file __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_cli_arg_overrides_file0')
+
+    def test_cli_arg_overrides_file(tmp_path):
+>       cli = _make_cmd()
+              ^^^^^^^^^^^
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _make_cmd():
+>       from click import ConfigFileCommand
+E       ImportError: cannot import name 'ConfigFileCommand' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo/src/click/__init__.py)
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:8: ImportError
+_____________________ test_file_overrides_declared_default _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_file_overrides_declared_d0')
+
+    def test_file_overrides_declared_default(tmp_path):
+>       cli = _make_cmd()
+              ^^^^^^^^^^^
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _make_cmd():
+>       from click import ConfigFileCommand
+E       ImportError: cannot import name 'ConfigFileCommand' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo/src/click/__init__.py)
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:8: ImportError
+____________________________ test_toml_file_applied ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_toml_file_applied0')
+
+    def test_toml_file_applied(tmp_path):
+>       cli = _make_cmd()
+              ^^^^^^^^^^^
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _make_cmd():
+>       from click import ConfigFileCommand
+E       ImportError: cannot import name 'ConfigFileCommand' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo/src/click/__init__.py)
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:8: ImportError
+________________________ test_missing_file_clean_error _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_missing_file_clean_error0')
+
+    def test_missing_file_clean_error(tmp_path):
+>       cli = _make_cmd()
+              ^^^^^^^^^^^
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _make_cmd():
+>       from click import ConfigFileCommand
+E       ImportError: cannot import name 'ConfigFileCommand' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo/src/click/__init__.py)
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:8: ImportError
+________________________ test_invalid_json_clean_error _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_invalid_json_clean_error0')
+
+    def test_invalid_json_clean_error(tmp_path):
+>       cli = _make_cmd()
+              ^^^^^^^^^^^
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _make_cmd():
+>       from click import ConfigFileCommand
+E       ImportError: cannot import name 'ConfigFileCommand' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo/src/click/__init__.py)
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:8: ImportError
+__________________________ test_unsupported_extension __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_unsupported_extension0')
+
+    def test_unsupported_extension(tmp_path):
+>       cli = _make_cmd()
+              ^^^^^^^^^^^
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _make_cmd():
+>       from click import ConfigFileCommand
+E       ImportError: cannot import name 'ConfigFileCommand' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo/src/click/__init__.py)
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:8: ImportError
+_______________________ test_no_config_defaults_normally _______________________
+
+    def test_no_config_defaults_normally():
+>       cli = _make_cmd()
+              ^^^^^^^^^^^
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _make_cmd():
+>       from click import ConfigFileCommand
+E       ImportError: cannot import name 'ConfigFileCommand' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo/src/click/__init__.py)
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:8: ImportError
+__________________________ test_unknown_keys_ignored ___________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_unknown_keys_ignored0')
+
+    def test_unknown_keys_ignored(tmp_path):
+>       cli = _make_cmd()
+              ^^^^^^^^^^^
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _make_cmd():
+>       from click import ConfigFileCommand
+E       ImportError: cannot import name 'ConfigFileCommand' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo/src/click/__init__.py)
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:8: ImportError
+_____________________________ test_flag_from_file ______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_flag_from_file0')
+
+    def test_flag_from_file(tmp_path):
+>       from click import ConfigFileCommand
+E       ImportError: cannot import name 'ConfigFileCommand' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo/src/click/__init__.py)
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:102: ImportError
+________________________ test_multiple_option_from_file ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_multiple_option_from_file0')
+
+    def test_multiple_option_from_file(tmp_path):
+>       from click import ConfigFileCommand
+E       ImportError: cannot import name 'ConfigFileCommand' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo/src/click/__init__.py)
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:117: ImportError
+__________________________ test_config_option_in_help __________________________
+
+    def test_config_option_in_help():
+>       cli = _make_cmd()
+              ^^^^^^^^^^^
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _make_cmd():
+>       from click import ConfigFileCommand
+E       ImportError: cannot import name 'ConfigFileCommand' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo/src/click/__init__.py)
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:8: ImportError
+_____________________ test_non_dict_top_level_clean_error ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_non_dict_top_level_clean_0')
+
+    def test_non_dict_top_level_clean_error(tmp_path):
+>       cli = _make_cmd()
+              ^^^^^^^^^^^
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _make_cmd():
+>       from click import ConfigFileCommand
+E       ImportError: cannot import name 'ConfigFileCommand' from 'click' (/home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo/src/click/__init__.py)
+
+../../../../tasks/click-config-file-defaults/tests/test_feature.py:8: ImportError
+=========================== short test summary info ============================
+FAILED ../../../../tasks/click-config-file-defaults/tests/test_feature.py::test_json_value_applied
+FAILED ../../../../tasks/click-config-file-defaults/tests/test_feature.py::test_cli_arg_overrides_file
+FAILED ../../../../tasks/click-config-file-defaults/tests/test_feature.py::test_file_overrides_declared_default
+FAILED ../../../../tasks/click-config-file-defaults/tests/test_feature.py::test_toml_file_applied
+FAILED ../../../../tasks/click-config-file-defaults/tests/test_feature.py::test_missing_file_clean_error
+FAILED ../../../../tasks/click-config-file-defaults/tests/test_feature.py::test_invalid_json_clean_error
+FAILED ../../../../tasks/click-config-file-defaults/tests/test_feature.py::test_unsupported_extension
+FAILED ../../../../tasks/click-config-file-defaults/tests/test_feature.py::test_no_config_defaults_normally
+FAILED ../../../../tasks/click-config-file-defaults/tests/test_feature.py::test_unknown_keys_ignored
+FAILED ../../../../tasks/click-config-file-defaults/tests/test_feature.py::test_flag_from_file
+FAILED ../../../../tasks/click-config-file-defaults/tests/test_feature.py::test_multiple_option_from_file
+FAILED ../../../../tasks/click-config-file-defaults/tests/test_feature.py::test_config_option_in_help
+FAILED ../../../../tasks/click-config-file-defaults/tests/test_feature.py::test_non_dict_top_level_clean_error
+13 failed in 0.36s
+repo: /home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/repo
+mode: feature  tests selected: 13
+running: /home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-config-file-defaults/.venv/bin/python -m pytest -q -p no:cacheprovider /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/test_feature.py::test_json_value_applied /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/test_feature.py::test_cli_arg_overrides_file /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/test_feature.py::test_file_overrides_declared_default /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/test_feature.py::test_toml_file_applied /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/test_feature.py::test_missing_file_clean_error /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/test_feature.py::test_invalid_json_clean_error /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/test_feature.py::test_unsupported_extension /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/test_feature.py::test_no_config_defaults_normally /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/test_feature.py::test_unknown_keys_ignored /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/test_feature.py::test_flag_from_file /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/test_feature.py::test_multiple_option_from_file /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/test_feature.py::test_config_option_in_help /home/hatch/workspace/innodata-hackathon/tasks/click-config-file-defaults/tests/test_feature.py::test_non_dict_top_level_clean_error

@@ -1,0 +1,2 @@
+$ git -C /home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-menu-choice-prompt/repo apply /home/hatch/workspace/innodata-hackathon/tasks/click-menu-choice-prompt/solution/solution.patch
+

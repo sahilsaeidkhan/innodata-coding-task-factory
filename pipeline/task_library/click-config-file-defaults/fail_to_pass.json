@@ -1,0 +1,15 @@
+[
+  "test_feature.py::test_json_value_applied",
+  "test_feature.py::test_cli_arg_overrides_file",
+  "test_feature.py::test_file_overrides_declared_default",
+  "test_feature.py::test_toml_file_applied",
+  "test_feature.py::test_missing_file_clean_error",
+  "test_feature.py::test_invalid_json_clean_error",
+  "test_feature.py::test_unsupported_extension",
+  "test_feature.py::test_no_config_defaults_normally",
+  "test_feature.py::test_unknown_keys_ignored",
+  "test_feature.py::test_flag_from_file",
+  "test_feature.py::test_multiple_option_from_file",
+  "test_feature.py::test_config_option_in_help",
+  "test_feature.py::test_non_dict_top_level_clean_error"
+]

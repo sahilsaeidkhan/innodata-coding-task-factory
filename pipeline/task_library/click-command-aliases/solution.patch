@@ -1,0 +1,73 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..bd9df47 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -984,6 +984,11 @@ class Command:
+                         indicating that the command is deprecated and highlights
+                         its deprecation in --help. The message can be customized
+                         by using a string as the value.
++    :param aliases: Optional list of alternative names under which this
++                    command can be invoked when it is registered on a
++                    :class:`Group`. Aliases are only used for lookup in
++                    :meth:`Group.get_command`; help listings only show the
++                    primary name.
+ 
+     .. versionchanged:: 8.2
+         This is the base class for all commands, not ``BaseCommand``.
+@@ -1032,6 +1037,7 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    aliases: list[str]
+ 
+     def __init__(
+         self,
+@@ -1047,6 +1053,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        aliases: list[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1083,10 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: Alternative names this command can be invoked by when it is
++        #: registered on a :class:`Group`. Copied so mutating the
++        #: caller's list (or a shared default) has no effect.
++        self.aliases = list(aliases) if aliases is not None else []
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1959,11 +1970,27 @@ class Group(Command):
+     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
++
++        A primary command name takes precedence. If ``cmd_name`` is not a
++        primary name, the registered commands' :attr:`Command.aliases` are
++        searched, so a command can also be invoked by any of its aliases.
+         """
+-        return self.commands.get(cmd_name)
++        cmd = self.commands.get(cmd_name)
++
++        if cmd is not None:
++            return cmd
++
++        for registered_cmd in self.commands.values():
++            if cmd_name in registered_cmd.aliases:
++                return registered_cmd
++
++        return None
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+-        """Returns a list of subcommand names in the order they should appear."""
++        """Returns a list of subcommand names in the order they should appear.
++
++        Only primary names are returned; aliases are not listed.
++        """
+         return sorted(self.commands)
+ 
+     def collect_usage_pieces(self, ctx: Context) -> list[str]:

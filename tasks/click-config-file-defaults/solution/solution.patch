@@ -1,0 +1,130 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..696b798 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -7,6 +7,7 @@ composable.
+ 
+ from __future__ import annotations
+ 
++from .config import ConfigFileCommand as ConfigFileCommand
+ from .core import Argument as Argument
+ from .core import Command as Command
+ from .core import CommandCollection as CommandCollection
+diff --git a/src/click/config.py b/src/click/config.py
+new file mode 100644
+index 0000000..96c4944
+--- /dev/null
++++ b/src/click/config.py
+@@ -0,0 +1,112 @@
++from __future__ import annotations
++
++import os
++import typing as t
++
++from .core import Command
++from .core import Context
++from .core import Option
++from .core import Parameter
++from .exceptions import UsageError
++from .types import Path as PathType
++
++__all__ = ["ConfigFileCommand"]
++
++
++def _load_config_callback(
++    ctx: Context, param: Parameter, value: t.Any
++) -> t.Any:
++    if value is None:
++        return None
++
++    path = os.fspath(value)
++    suffix = os.path.splitext(path)[1].lower()
++
++    if suffix not in {".json", ".toml"}:
++        raise UsageError(
++            f"Unsupported config file extension {suffix!r} for"
++            f" {path!r}: expected '.json' or '.toml'.",
++            ctx=ctx,
++        )
++
++    # Imported lazily so that ``import click`` stays light (see
++    # tests/test_imports.py) and the parsers are only loaded when a
++    # config file is actually used.
++    import json
++    import tomllib
++
++    try:
++        if suffix == ".json":
++            with open(path, encoding="utf-8") as f:
++                data = json.load(f)
++        else:
++            with open(path, "rb") as f:
++                data = tomllib.load(f)
++    except UsageError:
++        raise
++    except FileNotFoundError:
++        raise UsageError(f"Config file not found: {path!r}.", ctx=ctx) from None
++    except OSError as e:
++        raise UsageError(
++            f"Could not read config file {path!r}: {e}.", ctx=ctx
++        ) from None
++    except (json.JSONDecodeError, tomllib.TOMLDecodeError, UnicodeDecodeError) as e:
++        raise UsageError(
++            f"Invalid config file {path!r}: {e}.", ctx=ctx
++        ) from None
++    except ValueError as e:
++        raise UsageError(
++            f"Invalid config file {path!r}: {e}.", ctx=ctx
++        ) from None
++
++    if not isinstance(data, dict):
++        raise UsageError(
++            f"Invalid config file {path!r}: top-level value must be an"
++            f" object / table, got {type(data).__name__}.",
++            ctx=ctx,
++        )
++
++    # Only keep keys that match a parameter of this command (excluding
++    # the --config option itself); unknown keys are ignored.
++    known: set[str] = set()
++    command = ctx.command
++    if command is not None:
++        known = {
++            p.name for p in getattr(command, "params", []) if p.name and p.name != "config"
++        }
++    if known:
++        file_values = {k: v for k, v in data.items() if k in known}
++    else:
++        file_values = dict(data)
++
++    existing = dict(ctx.default_map) if ctx.default_map else {}
++    # Programmatic default_map wins over file values.
++    merged: dict[str, t.Any] = {**file_values, **existing}
++    ctx.default_map = merged
++    return None
++
++
++class ConfigFileCommand(Command):
++    """A :class:`Command` that adds a ``--config PATH`` option.
++
++    When ``--config`` is given, the file is loaded (JSON for ``.json``,
++    TOML for ``.toml``) and its flat top-level keys are applied as
++    defaults via :attr:`Context.default_map`, so precedence is:
++    explicit CLI args > config file values > declared defaults.
++    """
++
++    def __init__(self, *args: t.Any, **kwargs: t.Any) -> None:
++        super().__init__(*args, **kwargs)
++        if not any(p.name == "config" for p in self.params):
++            self.params.insert(
++                0,
++                Option(
++                    ["--config"],
++                    type=PathType(),
++                    is_eager=True,
++                    expose_value=False,
++                    callback=_load_config_callback,
++                    help="Path to a JSON or TOML config file with option defaults.",
++                    metavar="PATH",
++                ),
++            )

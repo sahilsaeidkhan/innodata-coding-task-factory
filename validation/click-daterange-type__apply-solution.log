@@ -1,0 +1,2 @@
+$ git -C /home/hatch/workspace/innodata-hackathon/work/pipeline-validation/click-daterange-type/repo apply /home/hatch/workspace/innodata-hackathon/tasks/click-daterange-type/solution/solution.patch
+

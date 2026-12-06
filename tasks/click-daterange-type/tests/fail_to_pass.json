@@ -1,0 +1,15 @@
+[
+  "test_feature.py::test_valid_range_via_option",
+  "test_feature.py::test_valid_range_direct_convert",
+  "test_feature.py::test_unpacking",
+  "test_feature.py::test_custom_formats",
+  "test_feature.py::test_custom_formats_via_option",
+  "test_feature.py::test_start_after_end_option_error",
+  "test_feature.py::test_start_after_end_direct_fail",
+  "test_feature.py::test_malformed_date_error",
+  "test_feature.py::test_missing_colon_error",
+  "test_feature.py::test_empty_side_error",
+  "test_feature.py::test_used_as_argument",
+  "test_feature.py::test_convert_idempotent",
+  "test_feature.py::test_same_day_range_valid"
+]
